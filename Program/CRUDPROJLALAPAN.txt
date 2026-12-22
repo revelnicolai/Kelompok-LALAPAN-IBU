@@ -1,0 +1,104 @@
+void tambahStok() {
+    if (jumlahStok >= 100) {
+        printf("\n[!] Kapasitas daftar stok sudah penuh.\n");
+        return;
+    }
+    ItemStok baru;
+    lastIdStok++;
+    sprintf(baru.idStok, "ST-%02d", lastIdStok);
+
+    printf("\n--- TAMBAH ITEM STOK / MENU BARU ---\n");
+    printf("ID Otomatis                     : %s\n", baru.idStok);
+    printf("Kategori (Lauk/Sambal/Minuman)  : ");
+    fgets(baru.kategori, sizeof(baru.kategori), stdin);
+    baru.kategori[strcspn(baru.kategori, "\n")] = 0;
+
+    printf("Nama Menu / Bahan Lalapan       : ");
+    fgets(baru.namaItem, sizeof(baru.namaItem), stdin);
+    baru.namaItem[strcspn(baru.namaItem, "\n")] = 0;
+
+    printf("Harga Jual (Rp)                 : ");
+    scanf("%d", &baru.harga);
+    clearBuffer();
+
+    printf("Stok Awal (porsi)               : ");
+    scanf("%d", &baru.stok);
+    clearBuffer();
+
+    daftarStok[jumlahStok++] = baru;
+    saveData();
+    printf("[OK] Item '%s' berhasil ditambahkan ke stok.\n", baru.namaItem);
+}
+
+void updateStok() {
+    tampilkanStok();
+    if (jumlahStok == 0) return;
+
+    char cariId[10];
+    printf("\nMasukkan ID Stok yang ingin diubah/restok: ");
+    fgets(cariId, sizeof(cariId), stdin);
+    cariId[strcspn(cariId, "\n")] = 0;
+
+    for (int i = 0; i < jumlahStok; i++) {
+        if (strcmp(daftarStok[i].idStok, cariId) == 0) {
+            ItemStok *s = &daftarStok[i];
+            int opsi;
+            printf("\nMenu dipilih: %s (Harga: Rp %d | Stok: %d)\n", s->namaItem, s->harga, s->stok);
+            printf("1. Tambah Stok Masuk (Restok)\n");
+            printf("2. Ubah Harga & Total Stok Manual\n");
+            printf("Pilih [1-2]: ");
+            scanf("%d", &opsi);
+            clearBuffer();
+
+            if (opsi == 1) {
+                int tambah;
+                printf("Masukkan jumlah stok masuk: ");
+                scanf("%d", &tambah);
+                clearBuffer();
+                if (tambah > 0) {
+                    s->stok += tambah;
+                    saveData();
+                    printf("[OK] Stok berhasil ditambah! Sisa stok sekarang: %d porsi.\n", s->stok);
+                } else {
+                    printf("[!] Jumlah tidak valid.\n");
+                }
+            } else if (opsi == 2) {
+                printf("Harga baru (sebelumnya %d) : ", s->harga);
+                scanf("%d", &s->harga);
+                clearBuffer();
+                printf("Stok baru (sebelumnya %d)  : ", s->stok);
+                scanf("%d", &s->stok);
+                clearBuffer();
+                saveData();
+                printf("[OK] Data harga dan stok berhasil diperbarui.\n");
+            } else {
+                printf("[!] Opsi tidak valid.\n");
+            }
+            return;
+        }
+    }
+    printf("[!] ID Stok tidak ditemukan.\n");
+}
+
+void hapusStok() {
+    tampilkanStok();
+    if (jumlahStok == 0) return;
+
+    char cariId[10];
+    printf("\nMasukkan ID Stok yang ingin dihapus: ");
+    fgets(cariId, sizeof(cariId), stdin);
+    cariId[strcspn(cariId, "\n")] = 0;
+
+    for (int i = 0; i < jumlahStok; i++) {
+        if (strcmp(daftarStok[i].idStok, cariId) == 0) {
+            for (int j = i; j < jumlahStok - 1; j++) {
+                daftarStok[j] = daftarStok[j + 1];
+            }
+            jumlahStok--;
+            saveData();
+            printf("[OK] Item berhasil dihapus dari daftar stok.\n");
+            return;
+        }
+    }
+    printf("[!] ID Stok tidak ditemukan.\n");
+}
