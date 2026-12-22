@@ -1,0 +1,27 @@
+void cariStok() {
+    if (jumlahStok == 0) {
+        printf("\n[!] Daftar stok masih kosong.\n");
+        return;
+    }
+    char keyword[40];
+    printf("\nMasukkan nama menu/bahan yang dicari (cth: Ayam, Lele): ");
+    fgets(keyword, sizeof(keyword), stdin);
+    keyword[strcspn(keyword, "\n")] = 0;
+
+    printf("\n--- HASIL PENCARIAN STOK ---\n");
+    int ketemu = 0;
+    for (int i = 0; i < jumlahStok; i++) {
+        if (strstr(daftarStok[i].namaItem, keyword) != NULL) {
+            printf("%s | %s | %s | Rp %d | Stok: %d\n",
+                   daftarStok[i].idStok,
+                   daftarStok[i].kategori,
+                   daftarStok[i].namaItem,
+                   daftarStok[i].harga,
+                   daftarStok[i].stok);
+            ketemu++;
+        }
+    }
+    if (ketemu == 0) {
+        printf("Menu tidak ditemukan (perhatikan huruf besar/kecil).\n");
+    }
+}

@@ -1,0 +1,23 @@
+void updateStatusPesanan() {
+    tampilkanPesanan();
+    if (jumlahOrder == 0) return;
+
+    char cariId[12];
+    printf("\nMasukkan ID Pesanan yang sudah selesai: ");
+    fgets(cariId, sizeof(cariId), stdin);
+    cariId[strcspn(cariId, "\n")] = 0;
+
+    for (int i = 0; i < jumlahOrder; i++) {
+        if (strcmp(daftarOrder[i].idOrder, cariId) == 0) {
+            if (strcmp(daftarOrder[i].status, "Dibatalkan") == 0) {
+                printf("[!] Pesanan sudah dibatalkan.\n");
+                return;
+            }
+            strcpy(daftarOrder[i].status, "Selesai");
+            saveData();
+            printf("[OK] Status %s diubah menjadi 'Selesai'.\n", daftarOrder[i].idOrder);
+            return;
+        }
+    }
+    printf("[!] ID Pesanan tidak ditemukan.\n");
+}

@@ -1,0 +1,18 @@
+void sortStokHarga() {
+    if (jumlahStok == 0) {
+        printf("\n[!] Daftar stok masih kosong.\n");
+        return;
+    }
+
+    for (int i = 0; i < jumlahStok - 1; i++) {
+        for (int j = 0; j < jumlahStok - i - 1; j++) {
+            if (daftarStok[j].harga > daftarStok[j + 1].harga) {
+                ItemStok temp = daftarStok[j];
+                daftarStok[j] = daftarStok[j + 1];
+                daftarStok[j + 1] = temp;
+            }
+        }
+    }
+    printf("\n[OK] Daftar menu diurutkan dari harga termurah:\n");
+    tampilkanStok();
+}

@@ -1,0 +1,64 @@
+void buatPesanan() {
+    tampilkanStok();
+    if (jumlahStok == 0) return;
+
+    char idPilih[10];
+    printf("\nMasukkan ID Menu yang dipesan: ");
+    fgets(idPilih, sizeof(idPilih), stdin);
+    idPilih[strcspn(idPilih, "\n")] = 0;
+
+    int idx = -1;
+    for (int i = 0; i < jumlahStok; i++) {
+        if (strcmp(daftarStok[i].idStok, idPilih) == 0) {
+            idx = i;
+            break;
+        }
+    }
+
+    if (idx == -1) {
+        printf("[!] ID Menu tidak ditemukan.\n");
+        return;
+    }
+
+    ItemStok *s = &daftarStok[idx];
+    if (s->stok <= 0) {
+        printf("[!] Maaf, stok '%s' sedang habis!\n", s->namaItem);
+        return;
+    }
+
+    Pesanan baru;
+    sprintf(baru.idOrder, "PSN-%03d", jumlahOrder + 1);
+    strcpy(baru.idStok, s->idStok);
+    strcpy(baru.namaItem, s->namaItem);
+
+    printf("Nama Pembeli : ");
+    fgets(baru.namaPembeli, sizeof(baru.namaPembeli), stdin);
+    baru.namaPembeli[strcspn(baru.namaPembeli, "\n")] = 0;
+
+    printf("Jumlah Porsi (Tersedia %d): ", s->stok);
+    scanf("%d", &baru.jumlah);
+    clearBuffer();
+
+    if (baru.jumlah <= 0 || baru.jumlah > s->stok) {
+        printf("[!] Jumlah pesanan melebihi stok atau tidak valid.\n");
+        return;
+    }
+
+    baru.totalHarga = s->harga * baru.jumlah;
+    strcpy(baru.status, "Diproses");
+    s->stok -= baru.jumlah;
+
+    daftarOrder[jumlahOrder++] = baru;
+    saveData();
+
+    printf("\n  .------------------------------------------.\n");
+    printf("  |       NOTA WARUNG LALAPAN IBU KANTIN     |\n");
+    printf("  |------------------------------------------|\n");
+    printf("  | ID Pesan : %-29s |\n", baru.idOrder);
+    printf("  | Pembeli  : %-29s |\n", baru.namaPembeli);
+    printf("  | Menu     : %-29s |\n", baru.namaItem);
+    printf("  | Jumlah   : %-2d porsi                      |\n", baru.jumlah);
+    printf("  | Total    : Rp %-26d |\n", baru.totalHarga);
+    printf("  | Status   : %-29s |\n", baru.status);
+    printf("  '------------------------------------------'\n");
+}
