@@ -3,6 +3,7 @@
 #include <string.h>
 #include <ctype.h>
 
+//AWAL BAGIAN UI UX
 typedef struct {
     char idStok[10];
     char kategori[25];     
@@ -222,6 +223,7 @@ void saveData() {
         fclose(fOrder);
     }
 }
+//Akhir Bagian Ui/UX
 
 void tampilkanStok() {
     printf("\n+------------------------------------------------------------------------------+\n");
