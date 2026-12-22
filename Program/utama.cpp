@@ -5,8 +5,8 @@
 
 typedef struct {
     char idStok[10];
-    char kategori[25];      // Contoh: Lauk, Sambal, Minuman, Paket
-    char namaItem[40];      // Contoh: Ayam Goreng, Lele, Tempe
+    char kategori[25];     
+    char namaItem[40];     
     int harga;
     int stok;
 } ItemStok;
